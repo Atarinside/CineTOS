@@ -47,13 +47,20 @@ secondes plus tard.
 
 ### Modes d'image
 
-F1 dans la liste change de mode. Seuls ceux que votre Atari sait afficher sont proposés.
+F1 dans la liste change de mode. Seuls ceux que votre Atari sait afficher sont proposés. Images par seconde, selon la machine :
 
-| Mode | ST | STE, Mega STE | TT | Falcon |
-|---|---|---|---|---|
-| 16 couleurs par bande de 16 lignes | | CosmosEx : 25 images/s, NetUSBee : 12,5 | CosmosEx : 25, NetUSBee : 12,5 | |
-| 256 couleurs | | | 12,5 | NetUSBee : 12,5 |
-| 16 couleurs | CosmosEx : 12,5 ou 25, NetUSBee : 12,5 | CosmosEx : 12,5 ou 25, NetUSBee : 12,5 | 12,5 ou 25 | NetUSBee : 12,5 ou 25 |
+| Atari | Branchement | 16 couleurs | 16 couleurs par bande | 256 couleurs |
+|---|---|:---:|:---:|:---:|
+| ST | CosmosEx | **12,5** ou 25 | – | – |
+| ST | NetUSBee | **12,5** | – | – |
+| STE, Mega STE | CosmosEx | 12,5 ou 25 | 12,5 ou **25** | – |
+| STE, Mega STE | NetUSBee | 12,5 | **12,5** | – |
+| TT | CosmosEx | 12,5 ou 25 | 12,5 ou **25** | 12,5 |
+| TT | NetUSBee | 12,5 ou 25 | **12,5** | 12,5 |
+| Falcon | NetUSBee | 12,5 ou 25 | – | **12,5** |
+
+- **En gras** : le mode utilisé la première fois.
+- **16 couleurs par bande** : les 16 couleurs changent toutes les 16 lignes, l'image entière en montre donc beaucoup plus.
 
 ### Ce qui a été testé
 

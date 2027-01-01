@@ -44,13 +44,20 @@ or a **NetUSBee** network card. There is nothing to prepare: choose a film in th
 
 ### Picture modes
 
-F1 in the list changes the mode. Only the ones your Atari can show are offered.
+F1 in the list changes the mode. Only the ones your Atari can show are offered. Pictures per second, by machine:
 
-| Mode | ST | STE, Mega STE | TT | Falcon |
-|---|---|---|---|---|
-| 16 colours per band of 16 lines | | CosmosEx: 25 pictures/s, NetUSBee: 12.5 | CosmosEx: 25, NetUSBee: 12.5 | |
-| 256 colours | | | 12.5 | NetUSBee: 12.5 |
-| 16 colours | CosmosEx: 12.5 or 25, NetUSBee: 12.5 | CosmosEx: 12.5 or 25, NetUSBee: 12.5 | 12.5 or 25 | NetUSBee: 12.5 or 25 |
+| Atari | Connection | 16 colours | 16 colours per band | 256 colours |
+|---|---|:---:|:---:|:---:|
+| ST | CosmosEx | **12.5** or 25 | – | – |
+| ST | NetUSBee | **12.5** | – | – |
+| STE, Mega STE | CosmosEx | 12.5 or 25 | 12.5 or **25** | – |
+| STE, Mega STE | NetUSBee | 12.5 | **12.5** | – |
+| TT | CosmosEx | 12.5 or 25 | 12.5 or **25** | 12.5 |
+| TT | NetUSBee | 12.5 or 25 | **12.5** | 12.5 |
+| Falcon | NetUSBee | 12.5 or 25 | – | **12.5** |
+
+- **In bold**: the mode used the first time.
+- **16 colours per band**: the 16 colours change every 16 lines, so the whole picture shows many more of them.
 
 ### What was tested
 
