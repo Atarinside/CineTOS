@@ -1,0 +1,5 @@
+atari/build/
+atari/CINETOS.TOS
+server/encoder/encoder
+__pycache__/
+.env

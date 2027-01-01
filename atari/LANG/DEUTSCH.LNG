@@ -1,0 +1,162 @@
+# CineTOS - language file / fichier de langue
+# To add a language: copy this file to LANG\MYLANG.LNG (8 letters at most), translate what follows the "=", and it shows up with F10.
+# Pour ajouter une langue : copier ce fichier sous un autre nom dans LANG, traduire ce qui suit le signe =, elle apparait avec F10.
+# Text: UTF-8 or Atari characters. Keep %d, %2, %x, %s in the same order. A missing line is shown in English.
+# "tos" = country codes of the TOS versions that start in this language (0 USA, 1 DE, 2 FR, 3 UK, 4 ES, 5 IT, 6 SE, 7 CH-FR, 8 CH-DE...)
+
+name = Deutsch
+tos = 1, 8
+translator = 
+
+# Film list, left side (24 characters)
+loading = Liste wird gelesen...
+parent = Übergeordneter Ordner
+page = Seite %d/%d
+resume = F2: weiter ab %d:%2:%2
+keys_list = Return:Start   Esc:Ende
+keys_letter = A-Z: zum Buchstaben
+keys_help = Help:Hilfe F10:Sprache
+
+# Picture modes (colours: 21 characters, frame rate: 8)
+col16 = 16 Farben
+col16b = 16 Farben je Streifen
+col256 = 256 Farben
+fps = B/s
+decimal = ,
+
+# Messages (38 characters)
+key = Bitte eine Taste drücken
+no_server = Der Server antwortet nicht
+no_answer = Keine Antwort von %s
+too_long = Der Film braucht zu lange
+no_open = Der Film lässt sich nicht öffnen
+no_memory = Zu wenig Speicher oder Film unlesbar
+stuck = Der Film ist hängen geblieben
+crashed = Im Programm ist ein Fehler aufgetreten
+crash_no = Nummer %d, bei %x (SR %x)
+crash_log = Einzelheiten in CINETOS.LOG
+crash_end = Taste: zurück zum Desktop
+
+# Start (38 characters)
+bad_machine = unbekannter Rechner.
+need_colour = ein Farbmonitor ist nötig.
+inf1 = Bitte die Datei CINETOS.INF neben dem
+inf2 = Programm anlegen, mit der Adresse des
+inf3 = Servers. Beispiel:
+search = Karte wird gesucht...
+sting = STinG belegt die Netzwerkkarte
+net_wait = NetUSBee: Netzwerkadresse...
+no_netusbee = NetUSBee nicht gefunden
+no_card = Weder CosmosEx noch NetUSBee
+no_dhcp = Keine Netzwerkadresse (DHCP)
+net_addr = NetUSBee, Adresse %d.%d.%d.%d
+measure = Netzwerkkarte wird gemessen...
+
+# While a film is being prepared (38 characters)
+prepare = Vorbereitung, ab %d:%2:%2
+subtitles = Untertitel: %s
+none = keine
+no_subtitles = Keine Untertitel in diesem Film
+
+# Bar during the film (volume, brightness: 38; info: 40)
+volume = Lautstärke %d/10
+bright = Helligkeit %d/10
+delay = Ton verschoben um %s%d ms
+info_set = Lautst. %d/10, Licht %d/10, Ton %s%d ms
+info_net = Puffer %d B., Aussetzer %d, Verl. %d
+info_ce = Puffer: %d Bilder, Aussetzer: %d
+minutes = Min
+
+# Picture settings (names: 10 characters, reset and OK: 7)
+light = Helligkeit
+contrast = Kontrast
+saturation = Sättigung
+tint = Farbton
+reset = RESET
+ok = OK
+
+# Help, film list (38 characters)
+h_list = In der Filmliste
+h_choose = Hoch, runter: auswählen
+h_page = Links, rechts: Seite wechseln
+h_letter = A-Z, 0-9: zu diesem Buchstaben
+h_return = Return: abspielen, Ordner öffnen
+h_f1 = F1: Farben und Bilder pro Sekunde
+h_f2 = F2: letzten Film fortsetzen
+h_f10 = F10: Sprache
+h_quit = Esc: beenden
+
+# Help, during the film (38 characters)
+h_film = Während des Films
+h_mouse = Maus: Leiste, Zeitregler
+h_space = Leertaste: Pause
+h_step = In Pause, links, rechts: 1 Bild
+h_jump = Links, rechts: 1 Min, hoch, tief: 10
+h_add = Mehrere Sprünge werden addiert
+h_go = Return: springen   Esc: abbrechen
+h_volume = + -: Lautstärke
+h_sound = F3 F4: Ton früher, später
+h_light = F5 F6: Helligkeit
+h_subtitles = S: Untertitel
+h_info = I: Informationen
+h_help = H oder Help: diese Hilfe
+h_back = Esc: zurück zur Liste
+h_picture = R: Bildeinstellungen
+h_set = Pfeile: auswählen und einstellen
+h_reset = Z: zurücksetzen   Return: OK
+
+# Help, about (38 characters)
+h_free = Freie Software, GNU GPL v2 oder neuer
+h_from = Basiert auf der Arbeit von:
+h_translator = Übersetzung: %s
+
+# Film information sent by the server (short words)
+films = Filme
+s_source = Quelle:
+s_rate = Bildrate:
+s_frames = Bilder/s
+s_sound = Ton:
+s_stereo = Stereo
+s_channels = Kanäle
+s_file = Datei:
+s_gb = GB
+s_mb = MB
+s_kbs = KB/s
+s_packed = Komprimiert:
+s_convert = Umwandlung:
+s_speed = x Filmtempo
+s_silent = Ohne Ton
+s_subs = Untertitel
+s_sub = Untertitel
+s_nosubs = Ohne Untert.
+s_bad = Unlesbar
+s_forced = (erzwungen)
+s_deaf = (Hörgeschädigte)
+s_full = (vollständig)
+s_track = Spur
+e_many = Zu viele Filme gleichzeitig
+e_server = Serverfehler
+e_video = Videodatei unlesbar
+e_end = Ende des Films
+
+# Language names (12 characters)
+l_fr = Französisch
+l_en = Englisch
+l_de = Deutsch
+l_es = Spanisch
+l_it = Italienisch
+l_ja = Japanisch
+l_nl = Niederl.
+l_pt = Portugies.
+l_sv = Schwedisch
+l_da = Dänisch
+l_no = Norwegisch
+l_fi = Finnisch
+l_ru = Russisch
+l_pl = Polnisch
+l_cs = Tschechisch
+l_hu = Ungarisch
+l_tr = Türkisch
+l_ar = Arabisch
+l_zh = Chinesisch
+l_ko = Koreanisch

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>cinetos</Name>
+  <Repository>cinetos:latest</Repository>
+  <Registry/>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Atarinside/CineTOS/issues</Support>
+  <Project>https://github.com/Atarinside/CineTOS</Project>
+  <Overview>CineTOS: films converted live for Atari ST, STE, Mega STE, TT and Falcon. The image is built on this server by unraid/install.sh: do not use "Force update".</Overview>
+  <Category>MediaServer:Video</Category>
+  <WebUI>http://[IP]:[PORT:8321]/</WebUI>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/Atarinside/CineTOS/main/server/cinetos/icon.png</Icon>
+  <ExtraParams>--restart unless-stopped --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges --cpus 3 --memory 3g</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Config Name="Films" Target="/films" Default="" Mode="ro" Description="Folder of your films. Read-only: CineTOS never changes your files." Type="Path" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Port" Target="8321" Default="8321" Mode="tcp" Description="If you change it, change the first line of CINETOS.INF on each Atari too." Type="Port" Display="always" Required="true" Mask="false">8321</Config>
+  <Config Name="Sound language" Target="AUDIO" Default="original" Mode="" Description="Languages in order of preference, separated by commas. Examples: fr or en,fr. original = the default track of the film. Codes: fr en de es it ja nl pt sv da no fi ru pl cs hu tr ar zh ko." Type="Variable" Display="always" Required="false" Mask="false">original</Config>
+  <Config Name="Subtitles at start" Target="SUBTITLES" Default="forced|full|none" Mode="" Description="forced: only the passages in a foreign language. full: the whole film, in the language of the Atari. none. The S key changes the track during the film." Type="Variable" Display="always" Required="false" Mask="false">forced</Config>
+  <Config Name="Films at the same time" Target="MAX_FILMS" Default="3" Mode="" Description="Number of Ataris playing at the same time." Type="Variable" Display="always" Required="false" Mask="false">3</Config>
+  <Config Name="Advance per film (MB)" Target="BUFFER_MB" Default="24" Mode="" Description="Film converted in advance, in memory. 24 MB = about 29 s at 25 pictures/s. From 8 to 256." Type="Variable" Display="advanced" Required="false" Mask="false">24</Config>
+  <Config Name="Decoding threads" Target="THREADS" Default="4" Mode="" Description="Threads used to decode each film." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
+  <Config Name="Cache" Target="/cache" Default="/mnt/user/appdata/cinetos/cache" Mode="rw" Description="Pictures of the list, already made. Can be emptied at any time." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/cinetos/cache</Config>
+  <Config Name="Posters" Target="/posters" Default="/mnt/user/appdata/cinetos/posters" Mode="ro" Description="Optional: your own pictures, named like the film or its folder, .jpg or .png." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/cinetos/posters</Config>
+</Container>

@@ -1,0 +1,27 @@
+# CineTOS server. Set the folder of your films below, then: docker compose up -d --build
+services:
+  cinetos:
+    build: ./server
+    image: cinetos
+    container_name: cinetos
+    restart: unless-stopped
+    ports:
+      - "8321:8321"
+    volumes:
+      - /path/to/your/films:/films:ro      # read-only: CineTOS never changes your files
+      - cache:/cache                       # pictures of the list; can be emptied at any time
+      # - /path/to/posters:/posters:ro     # optional: your own pictures, named like the films
+    environment:
+      AUDIO: original        # languages in order of preference, e.g. "fr" or "en,fr"; original = default track of the film
+      SUBTITLES: forced      # at the start of a film: forced, full or none
+      MAX_FILMS: 3           # Ataris playing at the same time
+      BUFFER_MB: 24          # film converted in advance, per Atari (8 to 256)
+      THREADS: 4             # decoding threads per film
+    # The container needs nothing more than its films
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  cache:
