@@ -184,7 +184,7 @@ personnes dont c'est la langue : les corrections sont les bienvenues.
 
 ## Comment ça marche
 
-L'Atari en fait très peu : il lit, pose les morceaux de 16x8 points qui ont changé, et joue le son par DMA. Le serveur fait le
+L'Atari en fait très peu : il lit, pose les morceaux de 16x8 points qui ont changé, et joue le son (par DMA, ou par la puce YM2149 sur ST). Le serveur fait le
 reste : pour chaque image, il calcule les meilleures palettes pour la machine qui a demandé le film, et n'envoie jamais plus que
 ce que l'Atari peut afficher à temps. Voir [DEVELOPER.md](DEVELOPER.md), [docs/FORMAT.md](docs/FORMAT.md) et
 [docs/PROTOCOL.md](docs/PROTOCOL.md) (en anglais).
@@ -193,8 +193,8 @@ ce que l'Atari peut afficher à temps. Voir [DEVELOPER.md](DEVELOPER.md), [docs/
 
 - **David Ascenso**, pour [ST Video](https://github.com/DDRCREW-PROG/STVideo) (GPL v2 ou ultérieure) : le lecteur de CinéTOS est
   parti du sien, et plusieurs de ses routines y sont encore.
-- **Jookie**, pour le CosmosEx, et **Thomas Bernard**, pour son module de lecture audio, par lequel passent les films.
-- **Haltero / Abstract**, pour XNETFTP (MIT) : l'accès à la carte NetUSBee en vient.
+- **[Jookie](https://www.atari-forum.com/memberlist.php?mode=viewprofile&u=677)**, pour le CosmosEx, et **[Thomas Bernard (nanard)](https://www.atari-forum.com/memberlist.php?mode=viewprofile&u=24844)**, pour son module de lecture audio, par lequel passent les films.
+- **Haltero / Abstract**, pour [XNETFTP](https://github.com/Haltero-Abstract/XNETFTP) (MIT) : l'accès à la carte NetUSBee en vient.
 - **Paulo Simoes**, pour la table des niveaux du YM2149 (2012), distribuée avec Hatari (GPL v2 ou ultérieure).
 - **Red Hat**, pour Liberation Sans (SIL OFL 1.1), utilisée pour les sous-titres.
 - L'équipe de **Hatari**, sans qui rien n'aurait pu être essayé.

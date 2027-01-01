@@ -180,7 +180,7 @@ corrections are welcome.
 
 ## How it works
 
-The Atari does very little: it reads, unpacks the tiles of 16x8 points which changed, and plays the sound with the DMA. The
+The Atari does very little: it reads, unpacks the tiles of 16x8 points which changed, and plays the sound (with the DMA, or with the YM2149 chip on the ST). The
 server does the rest: for each picture it computes the best palettes for the machine which asked, and never sends more than
 the Atari can show in time. See [DEVELOPER.md](DEVELOPER.md), [docs/FORMAT.md](docs/FORMAT.md) and
 [docs/PROTOCOL.md](docs/PROTOCOL.md).
@@ -189,8 +189,8 @@ the Atari can show in time. See [DEVELOPER.md](DEVELOPER.md), [docs/FORMAT.md](d
 
 - **David Ascenso**, for [ST Video](https://github.com/DDRCREW-PROG/STVideo) (GPL v2 or later): the player of CinéTOS started
   from his, and several of his routines are still there.
-- **Jookie**, for the CosmosEx, and **Thomas Bernard**, for its media streaming module, which carries the films.
-- **Haltero / Abstract**, for XNETFTP (MIT): the access to the NetUSBee card comes from it.
+- **[Jookie](https://www.atari-forum.com/memberlist.php?mode=viewprofile&u=677)**, for the CosmosEx, and **[Thomas Bernard (nanard)](https://www.atari-forum.com/memberlist.php?mode=viewprofile&u=24844)**, for its media streaming module, which carries the films.
+- **Haltero / Abstract**, for [XNETFTP](https://github.com/Haltero-Abstract/XNETFTP) (MIT): the access to the NetUSBee card comes from it.
 - **Paulo Simoes**, for the table of YM2149 levels (2012), distributed with Hatari (GPL v2 or later).
 - **Red Hat**, for Liberation Sans (SIL OFL 1.1), used for the subtitles.
 - The **Hatari** team, without whom nothing could have been tested.
