@@ -55,7 +55,7 @@ F1 in the list changes the mode. Only the ones your Atari can show are offered.
 ### What was tested
 
 On real machines: Mega STE and TT030 with a CosmosEx, Falcon030 with a NetUSBee. On an emulator only: ST and STE. Version 2.1
-was tried on the real Falcon, and on the emulator for the other machines.
+was tried on these three machines, in all their picture modes, without a cut.
 
 ## Installation
 
