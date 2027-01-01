@@ -90,8 +90,9 @@ Unraid, QNAP, TrueNAS...), mini PC or server.
   page. `docker-compose.yml` is not used there: the folder of the films is chosen on that page.
 - **Another system**: the same `docker compose` command, or its own tool for Compose files.
 
-**4. Check**: open `http://address-of-the-server:8321/`. The page says how many films were found. If there are none, the
-container is probably not allowed to read the folder: remove the `#` of the `user:` line in `docker-compose.yml` and put the
+**4. Check**: open `http://address-of-the-server:8321/`. The page says how many films and folders were found, not
+counting what is inside the subfolders. If it shows 0 films and 0 folders, the path is wrong, or the container is not allowed to
+read the folder: remove the `#` of the `user:` line in `docker-compose.yml` and put the
 number of the account which can read it. On Windows, also allow port 8321 in the firewall.
 
 Tested on Unraid and Linux. Not tested yet on Windows, Mac or Synology: your feedback is welcome.

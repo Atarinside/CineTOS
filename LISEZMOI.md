@@ -94,8 +94,9 @@ PC, NAS (Synology, Unraid, QNAP, TrueNAS...), mini-PC ou serveur.
   la page Docker. Ici, `docker-compose.yml` ne sert pas : le dossier des films se choisit dans cette page.
 - **Autre système** : la même commande `docker compose`, ou son outil pour les fichiers Compose.
 
-**4. Vérifier** : ouvrir `http://adresse-du-serveur:8321/`. La page dit combien de films ont été trouvés. S'il n'y en a aucun, le
-conteneur n'a sans doute pas le droit de lire le dossier : enlever le `#` de la ligne `user:` dans `docker-compose.yml` et y mettre
+**4. Vérifier** : ouvrir `http://adresse-du-serveur:8321/`. La page dit combien de films et de dossiers ont été trouvés, sans
+compter ce qui est dans les sous-dossiers. Si elle affiche 0 film et 0 dossier, le chemin est faux, ou le conteneur n'a pas le
+droit de lire le dossier : enlever le `#` de la ligne `user:` dans `docker-compose.yml` et y mettre
 le numéro du compte qui peut le lire. Sous Windows, autoriser aussi le port 8321 dans le pare-feu.
 
 Essayé sous Unraid et sous Linux. Pas encore essayé sous Windows, Mac ou Synology : vos retours sont les bienvenus.

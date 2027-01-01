@@ -6,7 +6,7 @@ services:
     image: cinetos
     container_name: cinetos
     restart: unless-stopped
-    # user: "1000:1000"    # if no film is found: the account which can read them, "uid:gid" (the "id" command shows them)
+    # user: "1000:1000"    # if 0 films and 0 folders are found: the account which can read them, "uid:gid" (the "id" command shows them)
     ports:
       - "8321:8321"
     volumes:
