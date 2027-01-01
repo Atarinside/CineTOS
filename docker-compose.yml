@@ -1,14 +1,19 @@
-# CineTOS server. Set the folder of your films below, then: docker compose up -d --build
+# CineTOS server, for any system which runs Docker. Set the folder of your films below, then:
+#   docker compose up -d --build
 services:
   cinetos:
     build: ./server
     image: cinetos
     container_name: cinetos
     restart: unless-stopped
+    # user: "1000:1000"    # if no film is found: the account which can read them, "uid:gid" (the "id" command shows them)
     ports:
       - "8321:8321"
     volumes:
-      - /path/to/your/films:/films:ro      # read-only: CineTOS never changes your files
+      # Folder of your films, before ":/films:ro". Read-only: CineTOS never changes your files. Examples:
+      #   Linux     /home/me/films        Windows   D:/Films
+      #   Synology  /volume1/video        macOS     /Users/me/Movies
+      - /path/to/your/films:/films:ro
       - cache:/cache                       # pictures of the list; can be emptied at any time
       # - /path/to/posters:/posters:ro     # optional: your own pictures, named like the films
     environment:

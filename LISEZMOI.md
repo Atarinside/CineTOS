@@ -64,21 +64,41 @@ La version 2.1 a été essayée sur le vrai Falcon, et sur émulateur pour les a
 
 ### 1. Le serveur
 
-```
-git clone https://github.com/Atarinside/CineTOS
-cd CineTOS
-```
+Le serveur est un conteneur Docker. Il se place sur n'importe quelle machine qui sait en faire tourner un et qui voit vos films :
+PC, NAS (Synology, Unraid, QNAP, TrueNAS...), mini-PC ou serveur.
 
-Indiquer le dossier de vos films dans `docker-compose.yml`, puis :
+**1. Récupérer les fichiers** : bouton vert *Code > Download ZIP* en haut de cette page, ou
+`git clone https://github.com/Atarinside/CineTOS`.
 
-```
-docker compose up -d --build
-```
+**2. Indiquer le dossier des films** dans `docker-compose.yml`, à la place de `/path/to/your/films` :
 
-Ouvrir `http://adresse-du-serveur:8321/` : la page dit combien de films ont été trouvés.
+| Système | Exemple |
+|---|---|
+| PC Linux | `/home/moi/films` |
+| PC Windows | `D:/Films` |
+| Mac | `/Users/moi/Movies` |
+| NAS Synology | `/volume1/video` |
 
-**Sur Unraid** : copier le dépôt dans `/mnt/user/appdata/cinetos` et lancer `unraid/install.sh`. Les réglages sont ensuite dans
-la page Docker.
+**3. Lancer le conteneur** :
+
+- **PC ou serveur Linux, Windows, Mac** : installer Docker (sous Windows et Mac : Docker Desktop), puis, dans le dossier de
+  CinéTOS :
+
+  ```
+  docker compose up -d --build
+  ```
+
+- **NAS Synology** (DSM 7.2 ou plus récent, modèle compatible avec Container Manager) : copier le dossier sur le NAS, puis
+  *Container Manager > Projet > Créer*, choisir ce dossier et le `docker-compose.yml` qui s'y trouve.
+- **Unraid** : copier le dossier dans `/mnt/user/appdata/cinetos` et lancer `unraid/install.sh`. Les réglages sont ensuite dans
+  la page Docker. Ici, `docker-compose.yml` ne sert pas : le dossier des films se choisit dans cette page.
+- **Autre système** : la même commande `docker compose`, ou son outil pour les fichiers Compose.
+
+**4. Vérifier** : ouvrir `http://adresse-du-serveur:8321/`. La page dit combien de films ont été trouvés. S'il n'y en a aucun, le
+conteneur n'a sans doute pas le droit de lire le dossier : enlever le `#` de la ligne `user:` dans `docker-compose.yml` et y mettre
+le numéro du compte qui peut le lire. Sous Windows, autoriser aussi le port 8321 dans le pare-feu.
+
+Essayé sous Unraid et sous Linux. Pas encore essayé sous Windows, Mac ou Synology : vos retours sont les bienvenus.
 
 Le dossier des films est ouvert en lecture seule : CinéTOS ne modifie jamais vos fichiers. Il n'y a ni mot de passe ni
 chiffrement : **garder le serveur sur le réseau de la maison**, ne pas ouvrir son port sur la box.
@@ -126,7 +146,7 @@ mesurer. Essayer une valeur plus basse si le film saccade.
 
 ## Réglages du serveur
 
-Ils sont dans `docker-compose.yml`, ou dans la page Docker d'Unraid.
+Ils sont dans `docker-compose.yml` (sur Unraid : dans la page Docker). Après un changement, relancer la même commande ou le projet.
 
 | Variable | Au départ | |
 |---|---|---|

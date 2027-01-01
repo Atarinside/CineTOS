@@ -61,21 +61,40 @@ was tried on the real Falcon, and on the emulator for the other machines.
 
 ### 1. The server
 
-```
-git clone https://github.com/Atarinside/CineTOS
-cd CineTOS
-```
+The server is a Docker container. It can live on any machine which runs containers and can see your films: PC, NAS (Synology,
+Unraid, QNAP, TrueNAS...), mini PC or server.
 
-Write the folder of your films in `docker-compose.yml`, then:
+**1. Get the files**: green button *Code > Download ZIP* at the top of this page, or
+`git clone https://github.com/Atarinside/CineTOS`.
 
-```
-docker compose up -d --build
-```
+**2. Write the folder of your films** in `docker-compose.yml`, in place of `/path/to/your/films`:
 
-Open `http://address-of-the-server:8321/`: it says how many films were found.
+| System | Example |
+|---|---|
+| Linux PC | `/home/me/films` |
+| Windows PC | `D:/Films` |
+| Mac | `/Users/me/Movies` |
+| Synology NAS | `/volume1/video` |
 
-**On Unraid**: copy the repository to `/mnt/user/appdata/cinetos` and run `unraid/install.sh`. The settings are then on the
-Docker page.
+**3. Start the container**:
+
+- **Linux PC or server, Windows, Mac**: install Docker (on Windows and Mac: Docker Desktop), then, in the CinéTOS folder:
+
+  ```
+  docker compose up -d --build
+  ```
+
+- **Synology NAS** (DSM 7.2 or later, model supported by Container Manager): copy the folder to the NAS, then
+  *Container Manager > Project > Create*, and choose this folder and the `docker-compose.yml` inside it.
+- **Unraid**: copy the folder to `/mnt/user/appdata/cinetos` and run `unraid/install.sh`. The settings are then on the Docker
+  page. `docker-compose.yml` is not used there: the folder of the films is chosen on that page.
+- **Another system**: the same `docker compose` command, or its own tool for Compose files.
+
+**4. Check**: open `http://address-of-the-server:8321/`. The page says how many films were found. If there are none, the
+container is probably not allowed to read the folder: remove the `#` of the `user:` line in `docker-compose.yml` and put the
+number of the account which can read it. On Windows, also allow port 8321 in the firewall.
+
+Tested on Unraid and Linux. Not tested yet on Windows, Mac or Synology: your feedback is welcome.
 
 The films folder is opened read-only: CinéTOS never changes your files. There is no password and nothing is encrypted:
 **keep the server on your home network**, do not open its port on your internet router.
@@ -123,7 +142,7 @@ it. Try a lower value if the film stutters.
 
 ## Settings of the server
 
-They are in `docker-compose.yml`, or on the Docker page of Unraid.
+They are in `docker-compose.yml` (on Unraid: on the Docker page). After a change, run the same command or the project again.
 
 | Variable | Default | |
 |---|---|---|
